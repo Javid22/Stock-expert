@@ -7,11 +7,10 @@ import os
 import logging
 
 # --- API Keys (loaded from environment / GitHub Secrets) ---
-GROQ_API_KEY = os.environ.get("GROQ_API_KEY", "")
+GROQ_API_GROQ_API_KEY = os.environ.get("GROQ_API_KEY", "")
 TELEGRAM_BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "")
 TELEGRAM_CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID", "")
 
-# --- Groq Settings ---
 GROQ_MODEL = os.environ.get("GROQ_MODEL", "llama-3.3-70b-versatile")
 GROQ_MAX_TOKENS = int(os.environ.get("GROQ_MAX_TOKENS", "2048"))
 GROQ_TEMPERATURE = float(os.environ.get("GROQ_TEMPERATURE", "0.4"))
