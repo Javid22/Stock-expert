@@ -127,6 +127,17 @@ def format_expert_telegram(snapshot: MarketSnapshot, analysis: dict) -> str:
         lines.append(f"{_esc(risk)}")
         lines.append("")
 
+    # ---- Investment Recommendation ----
+    inv_rec = analysis.get("investment_recommendation")
+    if inv_rec and inv_rec.get("stock") and inv_rec.get("stock") != "N/A":
+        lines.append("━━━━━━━━━━━━━━━━━━━━━━━━━━")
+        lines.append("")
+        lines.append("*🎯 TOP STOCK TO BUY*")
+        lines.append(f"*Stock:* {_esc(inv_rec.get('stock', ''))}")
+        lines.append(f"*Why:* {_esc(inv_rec.get('rationale', ''))}")
+        lines.append(f"*Stop\\-Loss Strategy:* {_esc(inv_rec.get('stop_loss', ''))}")
+        lines.append("")
+
     # ---- Footer ----
     lines.append("━━━━━━━━━━━━━━━━━━━━━━━━━━")
     lines.append("🤖 _AI Stock Expert \\| Not financial advice_")
@@ -178,6 +189,15 @@ def format_expert_plain(snapshot: MarketSnapshot, analysis: dict) -> str:
     risk = analysis.get("risk_warning", "")
     if risk:
         lines.append(f"RISK ALERT: {risk}")
+        lines.append("")
+
+    inv_rec = analysis.get("investment_recommendation")
+    if inv_rec and inv_rec.get("stock") and inv_rec.get("stock") != "N/A":
+        lines.append("--- TOP STOCK TO BUY ---")
+        lines.append(f"Stock: {inv_rec.get('stock', '')}")
+        lines.append(f"Why: {inv_rec.get('rationale', '')}")
+        lines.append(f"Stop-Loss Strategy: {inv_rec.get('stop_loss', '')}")
+        lines.append("")
 
     lines.append("=" * 55)
     return "\n".join(lines)

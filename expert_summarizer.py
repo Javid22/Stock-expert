@@ -49,6 +49,11 @@ Your job is to produce a DETAILED expert analysis in the following JSON format (
   ],
   "sector_insight": "Which sectors are showing strength and which are weak, and why",
   "money_making_tip": "One specific, actionable insight for retail investors based on today's data. Be specific - mention a sector, theme, or approach.",
+  "investment_recommendation": {
+    "stock": "Specific company name expected to rise",
+    "rationale": "Why this stock is expected to rise based on today's data",
+    "stop_loss": "Suggested stop loss level/percentage and how long to keep it"
+  },
   "risk_warning": "One key risk that investors should watch out for tomorrow/this week",
   "sentiment": "Bullish" | "Bearish" | "Neutral"
 }
@@ -131,6 +136,11 @@ def analyze_market(market_data_text: str) -> dict:
             "top_losers_analysis": [],
             "sentiment": "Neutral",
             "money_making_tip": "No actionable insights today.",
+            "investment_recommendation": {
+                "stock": "N/A",
+                "rationale": "Market closed or no data available.",
+                "stop_loss": "N/A"
+            }
         }
 
     return _call_groq(market_data_text)
