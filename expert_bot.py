@@ -17,6 +17,7 @@ from stock_analyzer import fetch_market_snapshot, format_snapshot_for_llm
 from expert_summarizer import analyze_market
 from expert_formatter import format_expert_telegram, format_expert_plain
 from notifier import send_message, send_plain_fallback
+from tracker import log_recommendation, update_daily_prices
 
 
 def main() -> int:
@@ -77,6 +78,24 @@ def main() -> int:
         logger.debug(traceback.format_exc())
         _send_error(logger, "AI expert analysis failed", str(exc))
         return 1
+
+    # ---- Step 3b: Track Recommendation in Google Sheets ----
+    inv_rec = analysis.get("investment_recommendation", {})
+    rec_stock = inv_rec.get("stock", "").strip()
+    if rec_stock and rec_stock.upper() not in ("N/A", "", "NONE"):
+        logger.info("[3b] Logging recommendation '%s' to Google Sheets...", rec_stock)
+        ok = log_recommendation(
+            stock_name=rec_stock,
+            rationale=inv_rec.get("rationale", ""),
+            stop_loss=inv_rec.get("stop_loss", ""),
+        )
+        if ok:
+            logger.info("Updating daily prices for all active recommendations...")
+            update_daily_prices()
+        else:
+            logger.warning("Tracker skipped (non-fatal). Bot will continue.")
+    else:
+        logger.info("No valid recommendation to track today.")
 
     # ---- Step 4: Format Report ----
     logger.info("[4/5] Formatting expert report...")

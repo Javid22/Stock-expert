@@ -11,6 +11,11 @@ GROQ_API_KEY = os.environ.get("GROQ_API_KEY", "")
 TELEGRAM_BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "")
 TELEGRAM_CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID", "")
 
+# --- Google Sheets Tracker (optional but recommended) ---
+# Set GOOGLE_SERVICE_ACCOUNT_JSON to the full JSON string of your service account key
+# (raw JSON or base64-encoded). Share your Google Sheet with the service account email.
+GOOGLE_SERVICE_ACCOUNT_JSON = os.environ.get("GOOGLE_SERVICE_ACCOUNT_JSON", "")
+
 GROQ_MODEL = os.environ.get("GROQ_MODEL", "llama-3.3-70b-versatile")
 GROQ_MAX_TOKENS = int(os.environ.get("GROQ_MAX_TOKENS", "2048"))
 GROQ_TEMPERATURE = float(os.environ.get("GROQ_TEMPERATURE", "0.4"))

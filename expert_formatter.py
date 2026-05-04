@@ -21,7 +21,8 @@ SENTIMENT_EMOJI = {
 
 def _esc(text: str) -> str:
     """Escape special characters for Telegram MarkdownV2."""
-    special = r"_*[]()~`>#+-=|{}.!"
+    # List of characters that MUST be escaped in MarkdownV2
+    special = r"\_*[]()~`>#+-=|{}.!"
     return "".join(f"\\{c}" if c in special else c for c in str(text))
 
 
